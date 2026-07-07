@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        background: #0a0a0a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        font-family: 'Courier New', monospace;
+        color: #0f0;
+      }
+      #app {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      #gameCanvas {
+        border: 2px solid #0f0;
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        background: #000;
+        image-rendering: pixelated;
+      }
+      #uiLayer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .screen {
+        position: absolute;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.9);
+        padding: 30px 60px;
+        border: 2px solid #0f0;
+        box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+        pointer-events: auto;
+      }
+      .screen.active { display: flex; }
+      .screen h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+        text-shadow: 0 0 20px #0f0;
+        letter-spacing: 8px;
+      }
+      .screen h2 {
+        font-size: 32px;
+        margin-bottom: 15px;
+        text-shadow: 0 0 10px #0f0;
+      }
+      .subtitle { color: #666; margin-bottom: 8px; }
+      .difficulty {
+        margin-top: 20px;
+        display: flex;
+        gap: 10px;
+        font-size: 14px;
+        color: #00ffff;
+      }
+      .difficulty select {
+        background: #000;
+        color: #0f0;
+        border: 1px solid #0f0;
+        padding: 5px 10px;
+        font-family: inherit;
+      }
+      .neon-btn {
+        margin-top: 15px;
+        padding: 12px 32px;
+        font-size: 16px;
+        font-family: 'Courier New', monospace;
+        background: #000;
+        color: #0f0;
+        border: 2px solid #0f0;
+        cursor: pointer;
+        text-shadow: 0 0 5px #0f0;
+        box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+        transition: all 0.2s;
+      }
+      .neon-btn:hover {
+        background: #0f0;
+        color: #000;
+      }
+      .neon-btn.secondary {
+        border-color: #00ffff;
+        color: #00ffff;
+        text-shadow: 0 0 5px #00ffff;
+        box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+      }
+      .neon-btn.secondary:hover {
+        background: #00ffff;
+        color: #000;
+      }
+      p { margin-bottom: 10px; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="gameCanvas"></canvas>
+      <div id="uiLayer">
+        <div id="mainMenu" class="screen active">
+          <h1>SNAKE</h1>
+          <p class="subtitle">使用方向键或 WASD 控制</p>
+          <p class="subtitle">P 键暂停</p>
+          <button id="startBtn" class="neon-btn">开始游戏</button>
+          <div class="difficulty">
+            <label>难度：</label>
+            <select id="difficultySelect">
+              <option value="easy">简单</option>
+              <option value="normal" selected>普通</option>
+              <option value="hard">困难</option>
+            </select>
+          </div>
+        </div>
+        <div id="pauseMenu" class="screen">
+          <h2>暂停</h2>
+          <button id="resumeBtn" class="neon-btn">继续</button>
+          <button id="restartFromPause" class="neon-btn">重新开始</button>
+        </div>
+        <div id="gameOverMenu" class="screen">
+          <h2>游戏结束</h2>
+          <p id="finalScoreText">得分：0</p>
+          <button id="restartBtn" class="neon-btn">再来一局</button>
+          <button id="menuBtn" class="neon-btn secondary">返回菜单</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

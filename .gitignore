@@ -1,0 +1,29 @@
+# Node依赖
+node_modules/
+.pnp
+.pnp.js
+
+# Vite打包产物&缓存
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# 环境变量文件
+.env
+.env.local
+.env.development.local
+.env.production.local
+
+# npm/pnpm/yarn日志
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 编辑器、系统缓存
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
